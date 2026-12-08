@@ -15,7 +15,7 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "HeyZup — Messaging for your phone number",
+  title: "HeyZup - Messaging for your phone number",
   description: site.description,
   icons: { icon: "/icon.svg" },
 };
