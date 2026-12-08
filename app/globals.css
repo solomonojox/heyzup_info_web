@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/*
+  Brand colors. Change these two values and the whole site follows.
+  --brand-primary   main green: buttons, headings, phone chrome
+  --brand-secondary accent: highlights, call actions, small marks
+*/
+:root {
+  --brand-primary: #0c6b58;
+  --brand-secondary: #e8a317;
+  --background: color-mix(in srgb, var(--brand-primary) 6%, #f7f3ec);
+  --foreground: color-mix(in srgb, var(--brand-primary) 72%, #141210);
+  --paper: color-mix(in srgb, var(--brand-primary) 4%, #fbf8f3);
+  --ink: color-mix(in srgb, var(--brand-primary) 84%, #0c0c0c);
+  --line: color-mix(in srgb, var(--brand-primary) 16%, transparent);
+}
+
+@theme inline {
+  --color-primary: var(--brand-primary);
+  --color-secondary: var(--brand-secondary);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-line: var(--line);
+  --font-sans: var(--font-outfit);
+  --font-display: var(--font-fraunces);
+}
+
+html {
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-outfit), sans-serif;
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--brand-secondary) 55%, white);
+  color: var(--ink);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: rise 0.8s ease both;
+}
+
+.reveal-late {
+  animation-delay: 0.12s;
+}
+
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes drift {
+  50% {
+    transform: translate3d(18px, -22px, 0) scale(1.06);
+  }
+}
+
+@keyframes floaty {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes blink {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+@keyframes ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand-secondary) 55%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 14px transparent;
+  }
+}
+
+.orb {
+  animation: drift 16s ease-in-out infinite;
+}
+
+.phone-float {
+  animation: floaty 7s ease-in-out infinite;
+}
+
+.bubble {
+  opacity: 0;
+  animation: pop-in 0.55s ease forwards;
+}
+
+.dot {
+  animation: blink 1.2s infinite;
+}
+
+.call-pulse {
+  animation: ring 1.8s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .orb,
+  .phone-float,
+  .bubble,
+  .dot,
+  .call-pulse {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
