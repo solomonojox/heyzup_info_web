@@ -15,14 +15,18 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "HeyZup — Messaging for your phone number",
+  title: "HeyZup - Messaging for your phone number",
   description: site.description,
   icons: { icon: "/icon.svg" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${outfit.variable} ${fraunces.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${outfit.variable} ${fraunces.variable} h-full antialiased`}
+    >
       <body className="flex min-h-full flex-col font-sans">
         <Header />
         <div className="flex-1">{children}</div>

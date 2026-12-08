@@ -29,6 +29,7 @@
 
 html {
   scroll-padding-top: 5.5rem;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -128,6 +129,10 @@ section[id] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .reveal,
   .orb,
   .phone-float,
